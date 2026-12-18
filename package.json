@@ -1,0 +1,28 @@
+{
+  "name": "pi-codex-limits",
+  "version": "0.1.0",
+  "description": "Shows in Pi's footer the share of its Codex limits that the ChatGPT subscription used, read from each reply of Codex.",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pi-extension",
+    "codex",
+    "openai",
+    "limits"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uael/pi-codex-limits.git"
+  },
+  "type": "module",
+  "author": "Abel Lucas",
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  }
+}
