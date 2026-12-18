@@ -6,8 +6,8 @@ import { mkdirSync, readFileSync, renameSync, watch, writeFileSync } from "node:
 import { join } from "node:path";
 import { type ExtensionAPI, type ExtensionContext, getAgentDir } from "@earendil-works/pi-coding-agent";
 
+/** Also the key of the status, which a footer may put first while the model is of this provider. */
 const PROVIDER = "openai-codex";
-const KEY = "codex-limits";
 
 /** A window of a limit, as Codex tells it: the percent used, and when it resets, in seconds. */
 interface Window {
@@ -57,7 +57,7 @@ export default function (pi: ExtensionAPI) {
 		const { ui } = ctx;
 		const usable = ctx.modelRegistry.getAvailable().some((model) => model.provider === PROVIDER);
 		const limits = usable ? read() : undefined;
-		if (!limits) return ui.setStatus(KEY, undefined);
+		if (!limits) return ui.setStatus(PROVIDER, undefined);
 		const now = Date.now() / 1000;
 		const windows = [limits.primary, limits.secondary]
 			.filter((window): window is Window => !!window)
@@ -75,7 +75,7 @@ export default function (pi: ExtensionAPI) {
 			: theme.fg(tone, `${windows.map((window) => Math.round(window.used_percent)).join("/") || 0}%`);
 		const cells = Math.round(Math.min(100, used) / 12.5);
 		const bar = theme.fg(tone, "━".repeat(cells)) + theme.fg("borderMuted", "━".repeat(8 - cells));
-		ui.setStatus(KEY, active ? `${label} ${bar} ${value}` : `${label} ${value}`);
+		ui.setStatus(PROVIDER, active ? `${label} ${bar} ${value}` : `${label} ${value}`);
 	}
 
 	pi.on("session_start", async (_event, context) => {
